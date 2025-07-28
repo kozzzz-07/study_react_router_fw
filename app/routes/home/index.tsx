@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Route } from "./+types";
 
 export function meta({}: Route.MetaArgs) {
@@ -8,6 +9,18 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  console.log("hello");
+  // NOTE: クライアントのハイドレーション時に実行されるため、hookが利用できる。
+  useEffect(() => {
+    console.log(window.scrollX);
+  }, []);
+
+  const now = new Date().toISOString();
+
+  if (typeof window === "undefined") {
+    console.log("Server Render At: ", now);
+  } else {
+    console.log("Client Hydration At: ", now);
+  }
+
   return <section>hello</section>;
 }
