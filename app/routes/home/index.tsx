@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import type { Route } from "./+types";
-import { Hero } from "~/components/Hero";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -23,9 +22,5 @@ export default function Home() {
     console.log("Client Hydration At: ", now);
   }
 
-  return (
-    <section>
-      <Hero name="Hoge" />
-    </section>
-  );
+  return <>home page</>;
 }
