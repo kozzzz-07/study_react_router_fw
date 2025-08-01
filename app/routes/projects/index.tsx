@@ -2,6 +2,8 @@ import type { Project } from "~/types";
 import type { Route } from "./+types";
 import { ProjectCard } from "~/components/ProjectCard";
 
+// サーバーローダーの例
+// https://reactrouter.com/start/framework/route-module#loader
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<{ projects: Project[] }> {
