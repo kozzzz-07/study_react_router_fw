@@ -16,23 +16,47 @@ export async function loader({
 }
 
 export default function ProjectPage({ loaderData }: Route.ComponentProps) {
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const { projects } = loaderData;
 
-  // 初期値
+  const categories = [
+    "All",
+    ...new Set(projects.map((project) => project.category)),
+  ];
+  const filletedProjects =
+    selectedCategory === "All"
+      ? projects
+      : projects.filter((project) => project.category === selectedCategory);
+
+  // ページネーション初期値
   const [currentPage, setCurrentPage] = useState(1);
   const ProjectPerPage = 10;
 
   // トータルページ数の計算
-  const totalPages = Math.ceil(projects.length / ProjectPerPage);
+  const totalPages = Math.ceil(filletedProjects.length / ProjectPerPage);
   // projects配列から現在のページに表示すべき部分だけを切り出すための「開始インデックス」と「終了インデックス」を計算
   const indexOfLast = currentPage * ProjectPerPage;
   const indexOfFirst = indexOfLast - ProjectPerPage;
   // 現在のページに表示するプロジェクト
-  const currentProjects = projects.slice(indexOfFirst, indexOfLast);
+  const currentProjects = filletedProjects.slice(indexOfFirst, indexOfLast);
 
   return (
     <>
       <h2 className="text-3xl font-bold text-white mb-8">🚀 Projects</h2>
+      <div className="flex flex-wrap gap-2 mb-8">
+        {categories.map((category) => (
+          <button
+            key={category}
+            onClick={() => {
+              setSelectedCategory(category);
+              setCurrentPage(1);
+            }}
+            className={`px-3 py-1 rounded text-sm cursor-pointer ${selectedCategory === category ? "bg-blue-600 text-white" : "bg-gray-700 text-gray-200"}`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
       <div className="grid gap-6 sm:grid-cols-2">
         {currentProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
