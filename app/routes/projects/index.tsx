@@ -3,6 +3,14 @@ import type { Route } from "./+types";
 import { ProjectCard } from "~/components/ProjectCard";
 import { useState } from "react";
 import { Pagination } from "~/components/Pagination";
+import { AnimatePresence, motion } from "framer-motion";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Study React Router v7 | Projects" },
+    { name: "description", content: "My website project portfolio" },
+  ];
+}
 
 // サーバーローダーの例
 // https://reactrouter.com/start/framework/route-module#loader
@@ -57,11 +65,17 @@ export default function ProjectPage({ loaderData }: Route.ComponentProps) {
           </button>
         ))}
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {currentProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div layout className="grid gap-6 sm:grid-cols-2">
+          {currentProjects.map((project) => (
+            <motion.div key={project.id} layout>
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
       <Pagination
         totalPages={totalPages}
         currentPage={currentPage}
