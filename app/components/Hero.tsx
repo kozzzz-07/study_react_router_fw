@@ -1,6 +1,11 @@
 import { Link } from "react-router";
 
-export function Hero({ name = "", text = "text text text" }) {
+type HeroProps = {
+  name?: string;
+  text?: string;
+};
+
+export function Hero({ name = "", text = "text text text" }: HeroProps) {
   return (
     <header className="text-center py-20 px4 bg-gray-900 text-white transition-colors duration-300">
       <h2 className="text-4xl font-bold mb-4">Hey, I'm {name}</h2>
