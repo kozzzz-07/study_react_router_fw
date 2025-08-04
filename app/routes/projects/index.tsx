@@ -18,7 +18,7 @@ export async function loader({
   request,
 }: Route.LoaderArgs): Promise<{ projects: Project[] }> {
   // ssrがfalseの時はクライアントサイドで実行される。 その場合は「hydrate fallback」を使ってローディング中の表示を用意する必要がある
-  const res = await fetch("http://localhost:8000/projects");
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/projects`);
   const data = await res.json();
   return { projects: data };
 }

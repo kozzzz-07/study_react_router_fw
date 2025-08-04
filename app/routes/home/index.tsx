@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import type { Route } from "./+types";
+import { FeaturedProjects } from "~/components/FeaturedProjects";
+import type { Project } from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -8,19 +10,20 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
-  // NOTE: クライアントのハイドレーション時に実行されるため、hookが利用できる。
-  useEffect(() => {
-    console.log(window.scrollX);
-  }, []);
+export async function loader({
+  request,
+}: Route.LoaderArgs): Promise<{ projects: Project[] }> {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/projects`);
+  const data = await res.json();
+  return { projects: data };
+}
 
-  const now = new Date().toISOString();
+export default function HomePage({ loaderData }: Route.ComponentProps) {
+  const { projects } = loaderData;
 
-  if (typeof window === "undefined") {
-    console.log("Server Render At: ", now);
-  } else {
-    console.log("Client Hydration At: ", now);
-  }
-
-  return <>home page</>;
+  return (
+    <>
+      <FeaturedProjects projects={projects} count={2} />
+    </>
+  );
 }
