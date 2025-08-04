@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import type { Route } from "./+types";
 import { FeaturedProjects } from "~/components/FeaturedProjects";
 import type { Project } from "~/types";
+import { AboutPreview } from "~/components/AboutPreview";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -24,6 +25,7 @@ export default function HomePage({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <FeaturedProjects projects={projects} count={2} />
+      <AboutPreview />
     </>
   );
 }
