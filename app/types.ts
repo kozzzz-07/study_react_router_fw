@@ -14,5 +14,5 @@ export type PostMeta = {
   slug: string;
   title: string;
   excerpt: string;
-  data: string;
+  date: string;
 };
